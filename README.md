@@ -8,26 +8,20 @@
 </div>
 
 <p align="center">
-  <a href="#current-build">Current build</a> &nbsp; / &nbsp;
   <a href="#recent-work">Recent work</a> &nbsp; / &nbsp;
+  <a href="#current-build">Current build</a> &nbsp; / &nbsp;
   <a href="#selected-projects">Selected projects</a> &nbsp; / &nbsp;
-  <a href="#research">Research</a> &nbsp; / &nbsp;
-  <a href="mailto:Wentian_Shen@whu.edu.cn">Get in touch ↗</a>
+  <a href="#research-directions">Research</a> &nbsp; / &nbsp;
+  <a href="#contact">Contact</a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/wawjswt"><img src="https://img.shields.io/badge/GitHub-wawjswt-17283B?style=flat-square&amp;logo=github&amp;logoColor=white" alt="GitHub wawjswt" /></a>
-  <a href="mailto:Wentian_Shen@whu.edu.cn"><img src="https://img.shields.io/badge/Email-Let%27s_talk-17283B?style=flat-square&amp;logo=minutemailer&amp;logoColor=71E8C4" alt="Email Wentian Shen" /></a>
-  <img src="https://komarev.com/ghpvc/?username=wawjswt&amp;label=Profile+views&amp;style=flat-square&amp;color=397E73" alt="Profile views" />
-</p>
+**Wentian Shen · Wuhan University**
 
-<br/>
-
-### Hi, I’m Wentian Shen
+I work on computer vision for drone inspection and use satellite imagery and visual geometry to explore 3D scenes.
 
 **将视觉智能转化为可落地的现场系统。**
 
-I'm at **Wuhan University**, connecting computer vision, drone inspection and spatial computing to build systems that can be used in the field. Outside the lab: photography, games, music and football.
+Outside the lab: photography, games, music and football.
 
 <picture>
   <source media="(max-width: 600px)" srcset="works/profile-focus-mobile.svg" />
@@ -36,7 +30,37 @@ I'm at **Wuhan University**, connecting computer vision, drone inspection and sp
 
 <br/>
 
-<a id="current-build"></a>
+## Recent work
+
+### From satellite imagery to 3D scenes
+
+In two **ABot-Earth** experiments, I compared the satellite inputs with their generated 3D scenes. The model preserved the broad layout of ponds, roads and the port, while height and hidden surfaces remained uncertain.
+
+<picture>
+  <source media="(max-width: 600px)" srcset="works/gallery/water-scenes-mobile.svg" />
+  <img src="works/gallery/water-scenes.svg" width="100%" alt="Water and agriculture study: original RGB satellite input beside the generated ABot-Earth 3D scene; original images shown without cropping" />
+</picture>
+
+<picture>
+  <source media="(max-width: 600px)" srcset="works/gallery/port-scenes-mobile.svg" />
+  <img src="works/gallery/port-scenes.svg" width="100%" alt="Port logistics study: original satellite input beside the generated 3D port scene; original images shown without cropping" />
+</picture>
+
+- **What held up:** water bodies, roads, field patterns and the port's main spatial layout.
+- **What improved with finer imagery:** more visible vehicles, containers and other small objects.
+- **What needs care:** building height, side surfaces and occluded areas are inferred; the scenes are for visual exploration rather than surveying.
+
+<details>
+<summary><b>Explore the experiment workflow</b></summary>
+
+<div align="center">
+  <img src="works/recent-work/recent-work-radar.svg" width="94%" alt="Research flow from satellite imagery through ABot-Earth scene generation, Gaussian inspection, spatial alignment and terrain context" />
+</div>
+
+The Gaussian inspection showed broad XY correspondence between the generated scene and its input image. For terrain grounding, a georeferenced image was used as the horizontal anchor; a terrain raster was aligned to the image grid, invalid areas were masked, and two Z constructions were compared: **terrain drape** and **terrain + relative model Z**. The outputs are useful for visualization and scene interpretation, not for publishing exact coordinates or survey accuracy.
+
+The practical boundary is clear: **terrain data supplies ground context, not a verified DSM**. The draped version helps place a generated scene on the landscape; the relative-height version helps explore visual relief, but its Z should not be read as measured building height.
+</details>
 
 ## Current build
 
@@ -49,8 +73,7 @@ I'm at **Wuhan University**, connecting computer vision, drone inspection and sp
   <img src="works/mission-feature.svg" width="100%" alt="Smart Detection API: collect video and telemetry, understand spatial context, confirm detections and deliver events" />
 </picture>
 
-
-> **Current build:** a local Flask prototype turning aerial video and drone context into a controllable inspection mission.
+> A local Flask prototype turning aerial video and drone context into a controllable inspection mission.
 > 当前重点不是“跑一次检测”，而是把检测变成可追踪、可确认、可交付的任务闭环。
 
 `Flask + Waitress` · `YOLOv5` · `RTSP / HTTP` · `DJI MQTT` · `GPS segments + Polygon ROI` · `MJPEG + event push`
@@ -134,58 +157,16 @@ The dashboard visualizes stream input, telemetry context, spatial filtering and 
 6. **Stream resilience:** failed video connections use bounded exponential-backoff retries; terminal failures release resources and close the affected task cleanly.
 </details>
 
-<br/>
-
-<a id="recent-work"></a>
-
-## Recent work
-
-<sub>REMOTE SENSING &nbsp; / &nbsp; GENERATIVE 3D</sub>
-
-> 最近在做的事情，是把“遥感影像看起来像什么”继续追问到“它能不能变成一个可分析、可对齐、可解释的 3D 场景”。
-
-I am exploring how satellite images can guide navigable 3D scenes, and which parts of those scenes still rely on generation.
-
-### From satellite imagery to 3D scenes
-
-**ABot-Earth experiments**
-
-Two contrasting scenes — water and agriculture, then a working port — reveal the same pattern: **large-scale layout is recognizable; height and hidden surfaces remain uncertain.**
-
-<img src="works/gallery/water-scenes.svg" width="100%" alt="Water and agriculture study: original RGB satellite input beside the generated ABot-Earth 3D scene; original images shown without cropping" />
-
-<img src="works/gallery/port-scenes.svg" width="100%" alt="Port logistics study: original satellite input beside the generated 3D port scene; original images shown without cropping" />
-
-
-- **What held up:** water bodies, roads, field patterns and the port's main spatial layout.
-- **What improved with finer imagery:** more visible vehicles, containers and other small objects.
-- **What needs care:** building height, side surfaces and occluded areas are inferred; the scenes are for visual exploration rather than surveying.
-
-<details>
-<summary><b>Explore the experiment workflow</b></summary>
-
-<div align="center">
-  <img src="works/recent-work/recent-work-radar.svg" width="94%" alt="Research flow from satellite imagery through ABot-Earth scene generation, Gaussian inspection, spatial alignment and terrain context" />
-</div>
-
-The Gaussian inspection showed broad XY correspondence between the generated scene and its input image. For terrain grounding, a georeferenced image was used as the horizontal anchor; a terrain raster was aligned to the image grid, invalid areas were masked, and two Z constructions were compared: **terrain drape** and **terrain + relative model Z**. The outputs are useful for visualization and scene interpretation, not for publishing exact coordinates or survey accuracy.
-
-The practical boundary is clear: **terrain data supplies ground context, not a verified DSM**. The draped version helps place a generated scene on the landscape; the relative-height version helps explore visual relief, but its Z should not be read as measured building height.
-</details>
-
----
-
-<a id="selected-projects"></a>
-
 ## Selected projects
-
-<sub>A COLLECTION OF BUILDS, EXPERIMENTS &amp; VISUAL EXPLORATIONS</sub>
 
 ### YOLOv5 Drone · Aerial perception
 
 Vehicle and fire detection experiments from an aerial viewpoint. [Explore the project →](https://github.com/wawjswt/Yolov5-Drone)
 
-<a href="https://github.com/wawjswt/Yolov5-Drone"><img src="works/gallery/aerial-detection.svg" width="100%" alt="YOLOv5 Drone experiment gallery: vehicle and fire detections from aerial views" /></a>
+<picture>
+  <source media="(max-width: 600px)" srcset="works/gallery/aerial-detection-mobile.svg" />
+  <img src="works/gallery/aerial-detection.svg" width="100%" alt="YOLOv5 Drone experiment gallery: vehicle and fire detections from aerial views" />
+</picture>
 
 <details>
 <summary><b>Watch the aerial detection demo</b></summary>
@@ -199,7 +180,10 @@ Vehicle and fire detection experiments from an aerial viewpoint. [Explore the pr
 
 Exploring scene reconstruction and novel-view synthesis with [Gaussian Splatting](https://github.com/graphdeco-inria/gaussian-splatting).
 
-<img src="works/gallery/gaussian-scenes.svg" width="100%" alt="Gaussian Splatting experiment gallery: dog and Witcher scenes, displayed in full" />
+<picture>
+  <source media="(max-width: 600px)" srcset="works/gallery/gaussian-scenes-mobile.svg" />
+  <img src="works/gallery/gaussian-scenes.svg" width="100%" alt="Gaussian Splatting experiment gallery: dog and Witcher scenes, displayed in full" />
+</picture>
 
 <details>
 <summary><b>Watch the novel-view demo</b></summary>
@@ -219,8 +203,6 @@ Learning visual geometry and scene understanding through [VGGT](https://github.c
 
 ## Toolkit
 
-<sub>TOOLS BEHIND THE EXPERIMENTS</sub>
-
 <div align="center">
   <img src="https://skillicons.dev/icons?i=python,pytorch,opencv,flask,docker,linux,git,github&perline=8&theme=dark" alt="Python, PyTorch, OpenCV, Flask, Docker, Linux, Git and GitHub" />
 </div>
@@ -229,15 +211,13 @@ Learning visual geometry and scene understanding through [VGGT](https://github.c
 | :--- | :--- | :--- |
 | YOLOv5 · PyTorch · OpenCV | Flask · MQTT · RTSP · MJPEG | Remote sensing · Photogrammetry · 3DGS |
 
-<a id="research"></a>
-
 ## Research directions
 
 <div align="center">
   <picture>
-  <source media="(max-width: 600px)" srcset="works/research-radar-mobile.svg" />
-  <img src="works/research-radar.svg" width="100%" alt="Research atlas connecting aerial AI, spatial computing, remote sensing and AI engineering; topics rather than numerical scores" />
-</picture>
+    <source media="(max-width: 600px)" srcset="works/research-radar-mobile.svg" />
+    <img src="works/research-radar.svg" width="100%" alt="Four research areas: aerial AI, spatial computing, remote sensing and AI engineering" />
+  </picture>
 </div>
 
 - **Aerial AI:** route-aware detection, UAV inspection and video-stream intelligence.
@@ -259,34 +239,26 @@ Learning visual geometry and scene understanding through [VGGT](https://github.c
 
 ## On GitHub
 
-<div align="center">
-  <img src="https://github-readme-stats-eight-theta.vercel.app/api?username=wawjswt&show_icons=true&theme=transparent&amp;hide_border=true&amp;title_color=71e8c4&amp;icon_color=71e8c4&amp;text_color=9aafbf&amp;bg_color=101d2d&rank_icon=github" height="170" alt="GitHub statistics" />
-  <img src="https://github-readme-stats-eight-theta.vercel.app/api/top-langs/?username=wawjswt&layout=compact&theme=transparent&amp;hide_border=true&amp;title_color=71e8c4&amp;icon_color=71e8c4&amp;text_color=9aafbf&amp;bg_color=101d2d" height="170" alt="Most used languages" />
-</div>
+[Browse all repositories ↗](https://github.com/wawjswt?tab=repositories) · [Starred projects ↗](https://github.com/wawjswt?tab=stars)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wawjswt/wawjswt/output/github-contribution-grid-snake-dark.svg" />
+  <img src="https://raw.githubusercontent.com/wawjswt/wawjswt/output/github-contribution-grid-snake.svg" alt="Animated contribution history" width="100%" />
+</picture>
 
 <details>
-<summary><b>View activity and contribution streak</b></summary>
+<summary><b>View contribution streak</b></summary>
 
 <div align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=wawjswt&bg_color=101d2d&amp;color=9aafbf&amp;hide_border=true&amp;area=true&amp;area_color=71e8c4&amp;line=71e8c4&amp;point=e6b975" width="96%" alt="GitHub activity graph" />
-  <br/><br/>
   <img src="https://github-readme-streak-stats.herokuapp.com/?user=wawjswt&amp;theme=transparent&amp;hide_border=true&amp;background=101D2D&amp;ring=71E8C4&amp;fire=E6B975&amp;currStreakLabel=71E8C4&amp;sideLabels=9AAFBF&amp;dates=9AAFBF" alt="GitHub contribution streak" />
 </div>
 </details>
 
-<details>
-<summary><b>Contribution flight path</b></summary>
+## Contact
 
-
-<div align="center"><img src="https://raw.githubusercontent.com/wawjswt/wawjswt/output/github-contribution-grid-snake.svg" alt="Animated contribution snake" /></div>
-
-</details>
-
-<br/>
-
-<a href="mailto:Wentian_Shen@whu.edu.cn"><picture>
+<picture>
   <source media="(max-width: 600px)" srcset="works/profile-contact-mobile.svg" />
-  <img src="works/profile-contact.svg" width="100%" alt="Let's exchange ideas about computer vision, UAV inspection, remote sensing and practical AI. Email Wentian Shen." />
-</picture></a>
+  <img src="works/profile-contact.svg" width="100%" alt="Open to conversations about computer vision, UAV inspection, remote sensing and practical AI" />
+</picture>
 
 <p align="center"><a href="mailto:Wentian_Shen@whu.edu.cn">Wentian_Shen@whu.edu.cn</a> &nbsp; · &nbsp; <a href="https://github.com/wawjswt">GitHub ↗</a></p>
