@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 764 502" role="img" aria-labelledby="title desc">
+  <title id="title">Noise sensitivity of six 2× upscaling methods</title>
+  <desc id="desc">RMS change between clean-input and noisy-input outputs on four crops, in grayscale levels. Smaller values indicate lower sensitivity. The two 50% blends mix model output with bicubic interpolation.</desc>
+  <rect width="764" height="502" rx="18" fill="#101d2d"/>
+  <g font-family="Segoe UI,Arial,sans-serif" fill="#eff8ff">
+    <text x="25" y="46" font-size="30" font-weight="700">2× upscaling</text>
+    <text x="25" y="78" font-size="21" fill="#adbfce">Output change after adding noise</text>
+    <g fill="#b5ccdf" font-size="21" text-anchor="middle">
+      <text x="326" y="118">Face</text><text x="445" y="118">Snow</text>
+      <text x="564" y="118">Sky</text><text x="683" y="118">Jacket</text>
+    </g>
+    <g font-size="23" font-weight="600">
+    <g transform="translate(0 132)">
+      <text x="26" y="31" fill="#e6f0f9" font-size="22">Bicubic</text>
+      <rect x="270" width="113" height="45" rx="6" fill="#5a9bb5"/>
+      <text x="326" y="31" text-anchor="middle" fill="#081a2b">2.37</text>
+      <rect x="389" width="113" height="45" rx="6" fill="#5190ad"/>
+      <text x="445" y="31" text-anchor="middle" fill="#081a2b">2.52</text>
+      <rect x="508" width="113" height="45" rx="6" fill="#5a9bb5"/>
+      <text x="564" y="31" text-anchor="middle" fill="#081a2b">2.40</text>
+      <rect x="627" width="113" height="45" rx="6" fill="#5a9bb5"/>
+      <text x="683" y="31" text-anchor="middle" fill="#081a2b">2.35</text>
+    </g>
+    <g transform="translate(0 183)">
+      <text x="26" y="31" fill="#e6f0f9" font-size="22">AnimeSharp V3</text>
+      <rect x="270" width="113" height="45" rx="6" fill="#1f3351"/>
+      <text x="326" y="31" text-anchor="middle" fill="#ffffff">5.38</text>
+      <rect x="389" width="113" height="45" rx="6" fill="#2a466a"/>
+      <text x="445" y="31" text-anchor="middle" fill="#ffffff">4.29</text>
+      <rect x="508" width="113" height="45" rx="6" fill="#5190ad"/>
+      <text x="564" y="31" text-anchor="middle" fill="#081a2b">2.98</text>
+      <rect x="627" width="113" height="45" rx="6" fill="#3c638a"/>
+      <text x="683" y="31" text-anchor="middle" fill="#ffffff">3.31</text>
+    </g>
+    <g transform="translate(0 234)">
+      <text x="26" y="31" fill="#e6f0f9" font-size="22">SwinIR PSNR</text>
+      <rect x="270" width="113" height="45" rx="6" fill="#34577c"/>
+      <text x="326" y="31" text-anchor="middle" fill="#ffffff">3.63</text>
+      <rect x="389" width="113" height="45" rx="6" fill="#3c638a"/>
+      <text x="445" y="31" text-anchor="middle" fill="#ffffff">3.12</text>
+      <rect x="508" width="113" height="45" rx="6" fill="#a0f3db"/>
+      <text x="564" y="31" text-anchor="middle" fill="#081a2b">0.21</text>
+      <rect x="627" width="113" height="45" rx="6" fill="#6cb4c4"/>
+      <text x="683" y="31" text-anchor="middle" fill="#081a2b">1.97</text>
+    </g>
+    <g transform="translate(0 285)">
+      <text x="26" y="31" fill="#e6f0f9" font-size="22">SwinIR PSNR · 50%</text>
+      <rect x="270" width="113" height="45" rx="6" fill="#5190ad"/>
+      <text x="326" y="31" text-anchor="middle" fill="#081a2b">2.63</text>
+      <rect x="389" width="113" height="45" rx="6" fill="#5a9bb5"/>
+      <text x="445" y="31" text-anchor="middle" fill="#081a2b">2.46</text>
+      <rect x="508" width="113" height="45" rx="6" fill="#7accce"/>
+      <text x="564" y="31" text-anchor="middle" fill="#081a2b">1.22</text>
+      <rect x="627" width="113" height="45" rx="6" fill="#6cb4c4"/>
+      <text x="683" y="31" text-anchor="middle" fill="#081a2b">1.87</text>
+    </g>
+    <g transform="translate(0 336)">
+      <text x="26" y="31" fill="#e6f0f9" font-size="22">RealESRGAN x2plus</text>
+      <rect x="270" width="113" height="45" rx="6" fill="#34577c"/>
+      <text x="326" y="31" text-anchor="middle" fill="#ffffff">3.59</text>
+      <rect x="389" width="113" height="45" rx="6" fill="#5190ad"/>
+      <text x="445" y="31" text-anchor="middle" fill="#081a2b">2.66</text>
+      <rect x="508" width="113" height="45" rx="6" fill="#8de2d3"/>
+      <text x="564" y="31" text-anchor="middle" fill="#081a2b">0.72</text>
+      <rect x="627" width="113" height="45" rx="6" fill="#6cb4c4"/>
+      <text x="683" y="31" text-anchor="middle" fill="#081a2b">1.76</text>
+    </g>
+    <g transform="translate(0 387)">
+      <text x="26" y="31" fill="#e6f0f9" font-size="22">RealESRGAN · 50%</text>
+      <rect x="270" width="113" height="45" rx="6" fill="#5a9bb5"/>
+      <text x="326" y="31" text-anchor="middle" fill="#081a2b">2.46</text>
+      <rect x="389" width="113" height="45" rx="6" fill="#5a9bb5"/>
+      <text x="445" y="31" text-anchor="middle" fill="#081a2b">2.19</text>
+      <rect x="508" width="113" height="45" rx="6" fill="#7accce"/>
+      <text x="564" y="31" text-anchor="middle" fill="#081a2b">1.29</text>
+      <rect x="627" width="113" height="45" rx="6" fill="#6cb4c4"/>
+      <text x="683" y="31" text-anchor="middle" fill="#081a2b">1.70</text>
+    </g>
+    </g>
+    <g fill="#bbcede" font-size="19">
+      <text x="26" y="472">RMS change</text>
+      <text x="270" y="472">0</text>
+      <rect x="298" y="457" width="35" height="15" rx="2" fill="#a0f3db"/>
+      <rect x="334" y="457" width="35" height="15" rx="2" fill="#8de2d3"/>
+      <rect x="370" y="457" width="35" height="15" rx="2" fill="#7accce"/>
+      <rect x="406" y="457" width="35" height="15" rx="2" fill="#6cb4c4"/>
+      <rect x="442" y="457" width="35" height="15" rx="2" fill="#5a9bb5"/>
+      <rect x="478" y="457" width="35" height="15" rx="2" fill="#5190ad"/>
+      <rect x="514" y="457" width="35" height="15" rx="2" fill="#3c638a"/>
+      <rect x="550" y="457" width="35" height="15" rx="2" fill="#34577c"/>
+      <rect x="586" y="457" width="35" height="15" rx="2" fill="#2a466a"/>
+      <rect x="622" y="457" width="35" height="15" rx="2" fill="#243b5d"/>
+      <rect x="658" y="457" width="35" height="15" rx="2" fill="#1f3351"/>
+      <text x="706" y="472">5.5</text>
+    </g>
+    <text x="738" y="44" letter-spacing="2" font-size="17" font-weight="600" text-anchor="end" fill="#79e7cb">MOSS PRO  /  4.3</text>
+  </g>
+</svg>

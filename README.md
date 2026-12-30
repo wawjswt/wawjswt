@@ -1,264 +1,213 @@
-<!-- PROFILE README · Aerial field notes -->
-
-<div align="center">
-  <picture>
-    <source media="(max-width: 600px)" srcset="works/hero-mission-mobile.svg" />
-    <img src="works/hero-mission.svg" width="100%" alt="Wentian Shen — Aerial vision and spatial intelligence, Wuhan University" />
-  </picture>
-</div>
+<picture>
+  <source media="(max-width: 600px)" srcset="works/hero-mission-mobile.svg" />
+  <img src="works/hero-mission.svg" width="100%" alt="Wentian Shen (@wawjswt) · Computer Vision and Spatial AI · Wuhan University" />
+</picture>
 
 <p align="center">
-  <a href="#recent-work">Recent work</a> &nbsp; / &nbsp;
-  <a href="#current-build">Current build</a> &nbsp; / &nbsp;
-  <a href="#selected-projects">Selected projects</a> &nbsp; / &nbsp;
-  <a href="#research-directions">Research</a> &nbsp; / &nbsp;
-  <a href="#contact">Contact</a>
+  <a href="#stable-diffusion-lab">SD Lab</a> ·
+  <a href="#uav-inspection">UAV</a> ·
+  <a href="#3d-scenes">3D</a> ·
+  <a href="#projects">Projects</a> ·
+  <a href="mailto:Wentian_Shen@whu.edu.cn">Email</a>
 </p>
 
-**Wentian Shen · Wuhan University**
+Hi, I’m **Wentian Shen** at **Wuhan University**. I build drone inspection systems, reconstruct scenes from imagery and develop image generation workflows in ComfyUI.
 
-I work on computer vision for drone inspection and use satellite imagery and visual geometry to explore 3D scenes.
+同一张深度图能把夏日海岛变成雪夜小镇吗？最近，我在 ComfyUI 里试着换掉季节、材质和光线，保留画面里的空间关系。
 
-**将视觉智能转化为可落地的现场系统。**
+`Python` `PyTorch` `OpenCV` `ComfyUI` `Flask`
 
-Outside the lab: photography, games, music and football.
+## Stable Diffusion lab
 
-<picture>
-  <source media="(max-width: 600px)" srcset="works/profile-focus-mobile.svg" />
-  <img src="works/profile-focus.svg" width="100%" alt="Current focus: UAV mission systems, imagery to 3D scenes, and vision engineering with Python, PyTorch, OpenCV, Flask, MQTT and Linux" />
-</picture>
+[**Civitai ↗**](https://civitai.red/models/3093027/moss-pro-or-comfyui-workflow-text-to-image-depth-pose-and-hi-res-refinement?modelVersionId=3538776) · [实验图册](works/moss/README.md) · [6 组提示词](works/moss/prompts.md)
 
-<br/>
+**MOSS Pro 4.2** is my public ComfyUI workflow for **MOSS Image**. Its 87 nodes cover text-to-image generation, depth and pose control, a second sampling pass for refinement and optional 2× upscaling.
 
-## Recent work
+### From a summer shell to a winter island
 
-### From satellite imagery to 3D scenes
+<img src="works/moss/depth.png" width="100%" alt="Summer shell village, its grayscale Depth Anything V2 map, and the winter island generated at 70% depth strength" />
 
-In two **ABot-Earth** experiments, I compared the satellite inputs with their generated 3D scenes. The model preserved the broad layout of ponds, roads and the port, while height and hidden surfaces remained uncertain.
+**海螺变成了雪岛，帆船还在右下角。** I used Depth Anything V2 to extract the shape of the shell. At 70% depth strength, the rocky arch follows its curve, and the tower and boat stay on the right. [Compare with text alone →](works/moss/README.md#depth)
 
-<picture>
-  <source media="(max-width: 600px)" srcset="works/gallery/water-scenes-mobile.svg" />
-  <img src="works/gallery/water-scenes.svg" width="100%" alt="Water and agriculture study: original RGB satellite input beside the generated ABot-Earth 3D scene; original images shown without cropping" />
-</picture>
+### One pose, two styles
 
-<picture>
-  <source media="(max-width: 600px)" srcset="works/gallery/port-scenes-mobile.svg" />
-  <img src="works/gallery/port-scenes.svg" width="100%" alt="Port logistics study: original satellite input beside the generated 3D port scene; original images shown without cropping" />
-</picture>
+<img src="works/moss/pose.png" width="100%" alt="A red-clad studio dancer, the DWPose skeleton and a neon illustration following the same pose" />
 
-- **What held up:** water bodies, roads, field patterns and the port's main spatial layout.
-- **What improved with finer imagery:** more visible vehicles, containers and other small objects.
-- **What needs care:** building height, side surfaces and occluded areas are inferred; the scenes are for visual exploration rather than surveying.
+I generated the studio dancer first, then used **DWPose** to guide the illustration. Look at the raised arm and bent knee. The hand and foot angles still vary, even with pose strength at 100%.
 
 <details>
-<summary><b>Explore the experiment workflow</b></summary>
+<summary><b>See the rooftop dancer with pose control off and on</b></summary>
 
-<div align="center">
-  <img src="works/recent-work/recent-work-radar.svg" width="94%" alt="Research flow from satellite imagery through ABot-Earth scene generation, Gaussian inspection, spatial alignment and terrain context" />
-</div>
+<img src="works/moss/pose-ab.png" width="100%" alt="Matched rooftop images at seed 42003 showing how pose control changes the jump" />
 
-The Gaussian inspection showed broad XY correspondence between the generated scene and its input image. For terrain grounding, a georeferenced image was used as the horizontal anchor; a terrain raster was aligned to the image grid, invalid areas were masked, and two Z constructions were compared: **terrain drape** and **terrain + relative model Z**. The outputs are useful for visualization and scene interpretation, not for publishing exact coordinates or survey accuracy.
-
-The practical boundary is clear: **terrain data supplies ground context, not a verified DSM**. The draped version helps place a generated scene on the landscape; the relative-height version helps explore visual relief, but its Z should not be read as measured building height.
+I kept the prompt, seed `42003`, resolution and six sampling steps fixed. The pose map changes both the direction of the jump and the position of the raised arm.
 </details>
 
-## Current build
+### How much texture survives 2× upscaling?
 
-<sub>UAV INSPECTION &nbsp; / &nbsp; SYSTEM ENGINEERING</sub>
+<img src="works/moss/upscale.png" width="100%" alt="Shell town detail after direct 2× enlargement and after a four-step refinement pass followed by 2× enlargement" />
 
-### Smart Detection API
+In **4.2**, the left image goes straight to AnimeSharp V3. On the right, I enlarged the base to 125% and refined it for four steps before upscaling. Compare the blue roof tiles and the staircase at the right edge.
 
-<picture>
-  <source media="(max-width: 600px)" srcset="works/mission-feature-mobile.svg" />
-  <img src="works/mission-feature.svg" width="100%" alt="Smart Detection API: collect video and telemetry, understand spatial context, confirm detections and deliver events" />
-</picture>
+For **4.3**, I’m testing a blend of model output and bicubic interpolation locally. I compared **13 models, two blends and a bicubic baseline** on four crops. The chart shows six of those settings.
 
-> A local Flask prototype turning aerial video and drone context into a controllable inspection mission.
-> 当前重点不是“跑一次检测”，而是把检测变成可追踪、可确认、可交付的任务闭环。
+<img src="works/moss/noise.svg" width="100%" alt="RMS change after adding noise to four inputs. Blending SwinIR with bicubic lowers the face score from 3.63 to 2.63 but raises the sky score from 0.21 to 1.22." />
 
-`Flask + Waitress` · `YOLOv5` · `RTSP / HTTP` · `DJI MQTT` · `GPS segments + Polygon ROI` · `MJPEG + event push`
+**Reading the chart** · Smaller values mean the output changed less when I added a little noise. Each 50% row mixes equal parts model output and bicubic interpolation.
 
-**Role:** Computer vision · backend · system orchestration
+同样是把 SwinIR 的输出和双三次插值各混一半，人像区域的变化从 3.63 降到 2.63，天空却从 0.21 升到 1.22。平滑也能降低数值，选方案时我还会检查发丝、衣缝和雪地纹理。
 
-<details>
-<summary><b>Open the current mission loop</b></summary>
+[All 16 results and test settings →](works/moss/README.md#upscaling) · [Compare 10% and 22% denoise →](works/moss/README.md#refinement)
 
-<div align="center">
-  <img src="works/now-smart-detection-api.svg" width="100%" alt="Smart Detection API data-flow diagram from video and DJI telemetry through Flask orchestration, multi-model inference, spatial gating, event confirmation and delivery" />
-</div>
+### ComfyUI contributions
 
-```text
-POST /detect
-  → attach a video source, drone identity, target classes and optional mission segments
-  → keep the stream alive with bounded reconnect attempts and exponential backoff
-  → wait for GPS arrival at a segment start point
-  → route detections through model-specific confidence policies
-  → keep detections whose centers fall inside the active Polygon ROI
-  → require four consecutive detection frames before creating an event
-  → stream annotated frames, save a snapshot and optionally push business metadata
-  → stop at the segment endpoint, switch flight legs or accept a stop command
-```
+Two of my changes have been merged into [**NO8D controls**](https://github.com/no8d/ComfyUI-NO8D-controls).
 
-If a stream drops, the service retries within its configured budget; once that budget is exhausted, it marks the stream as failed, releases capture resources and ends the affected task cleanly. The service also caches DJI telemetry from MQTT, exposes the latest location on demand, and supports model reload without rebuilding the whole application.
-</details>
+- [**#36 · Live preview and manual output**](https://github.com/no8d/ComfyUI-NO8D-controls/pull/36) lets you watch denoising and pass a selected result downstream without sampling it again.
+- [**#37 · Keyboard focus**](https://github.com/no8d/ComfyUI-NO8D-controls/pull/37) keeps the prompt API and rule managers inside ComfyUI’s settings dialog so the fields accept keyboard input.
 
-<details>
-<summary><b>Explore the public route surface</b></summary>
+## UAV inspection
 
-```http
-POST /detect                           # create a detection task
-GET  /video_feed/<task_id>             # MJPEG result stream
-GET  /api/telemetry?sn=<drone_sn>      # latest MQTT telemetry
-GET  /get_latest_snapshot?task_id=<id> # latest confirmed snapshot
-POST /stop_detect                      # stop task and release stream resources
-POST /reload_models                    # hot reload configured models
-```
-
-Connection details and deployment configuration are omitted from this public overview.
-</details>
-
-<details>
-<summary><b>Request shape (placeholder values)</b></summary>
-
-```text
-POST /detect
-  rtsp_url:       <RTSP / HTTP / local video source>
-  drone_sn:       <drone identifier>
-  detect_classes: <configured target classes>
-  segments:
-    - start:      <GPS waypoint>
-      stop:       <GPS waypoint>
-      roi:        <normalized polygon vertices>
-```
-</details>
-
-<details>
-<summary><b>Watch the mission dashboard</b></summary>
-
-<div align="center">
-  <img src="works/mission-dashboard.svg" width="92%" alt="Animated mission dashboard showing RTSP, MQTT and GPS data flowing through YOLO inference to confirmed events" />
-</div>
-
-The dashboard visualizes stream input, telemetry context, spatial filtering and confirmed event delivery.
-</details>
-
-<details>
-<summary><b>Explore the architecture and engineering notes</b></summary>
-
-<div align="center">
-  <img src="works/smart-detection-api.svg" width="92%" alt="Smart Detection API architecture linking video, telemetry, inference and event delivery" />
-</div>
-
-1. **Multi-segment mission:** each `segment` has independent start, stop and ROI rules; GPS position controls activation and switching.
-2. **Two-layer spatial constraint:** GPS segments decide *when* to detect; polygon ROI decides *where* detections are trusted.
-3. **Video + telemetry fusion:** RTSP / HTTP / local streams are linked with the latest MQTT GPS, attitude and altitude data.
-4. **Policy-aware inference:** target categories can route to different YOLO models with independent confidence thresholds.
-5. **Field operations:** consecutive-frame confirmation, MJPEG output, snapshots, stop control and model hot reload.
-6. **Stream resilience:** failed video connections use bounded exponential-backoff retries; terminal failures release resources and close the affected task cleanly.
-</details>
-
-## Selected projects
-
-### YOLOv5 Drone · Aerial perception
-
-Vehicle and fire detection experiments from an aerial viewpoint. [Explore the project →](https://github.com/wawjswt/Yolov5-Drone)
+I tested **YOLOv5** on two aerial views with different challenges. In one, the cars blend into a dark road. In the other, a small flame fills only a fraction of the frame.
 
 <picture>
   <source media="(max-width: 600px)" srcset="works/gallery/aerial-detection-mobile.svg" />
-  <img src="works/gallery/aerial-detection.svg" width="100%" alt="YOLOv5 Drone experiment gallery: vehicle and fire detections from aerial views" />
+  <img src="works/gallery/aerial-detection.svg" width="100%" alt="YOLOv5 boxes around vehicles at night and a flame in an outdoor test" />
 </picture>
 
-<details>
-<summary><b>Watch the aerial detection demo</b></summary>
+[YOLOv5 Drone](https://github.com/wawjswt/Yolov5-Drone) · [Watch demo ↗](https://raw.githubusercontent.com/wawjswt/wawjswt/main/works/drone.gif)
 
-<div align="center">
-  <img src="works/drone.gif" width="76%" alt="Animated drone target detection demonstration" />
-</div>
+### Smart Detection API
+
+A parked car can be in the camera’s field of view and still be outside the inspection area. My local **Flask** prototype uses DJI telemetry and three rules to decide which detections warrant an alert.
+
+<img src="works/inspection-loop.svg" width="100%" alt="Animated illustration of an active flight segment, a polygon filtering out a parked car and four valid frames triggering a snapshot" />
+
+1. **When to look.** GPS activates detection at the start of each flight segment and stops it at the end.
+2. **Where to look.** The center of the box must fall inside that segment’s polygon. This rule filters out the parked car.
+3. **When to alert.** After **four consecutive frames** with a valid detection, the service saves a snapshot and can send an alert.
+
+<details>
+<summary><b>How video, telemetry and model inference fit together</b></summary>
+
+<img src="works/now-smart-detection-api.svg" width="100%" alt="Video and GPS inputs pass through Flask, YOLOv5, spatial checks and event confirmation before delivery" />
+
+I use Flask with Waitress to manage tasks. Each task pairs an RTSP stream, HTTP stream or local video with the latest position, attitude and altitude from DJI MQTT. Target classes can use different YOLOv5 models and confidence thresholds.
+
+The service streams annotated frames over MJPEG. If the video drops, it retries with exponential backoff. When it runs out of retries, it marks the task as failed and releases the capture resources.
+
+[Animated data flow](works/mission-dashboard.svg) · [System architecture](works/smart-detection-api.svg)
 </details>
 
-### Gaussian Splatting · Novel views
+<details>
+<summary><b>API routes and request fields</b></summary>
 
-Exploring scene reconstruction and novel-view synthesis with [Gaussian Splatting](https://github.com/graphdeco-inria/gaussian-splatting).
+- `POST /detect` starts a task with the fields shown below.
+- `GET /video_feed/<task_id>` streams annotated frames.
+- `GET /api/telemetry` looks up flight data by `sn`.
+- `GET /get_latest_snapshot` retrieves the latest confirmed image by `task_id`.
+- `POST /stop_detect` stops a task and releases the video stream.
+- `POST /reload_models` reloads the models while the service is running.
+
+Example request with placeholder values
+
+```text
+POST /detect
+  rtsp_url: <video source>
+  drone_sn: <drone ID>
+  detect_classes: <classes>
+  segments:
+    - start: <GPS waypoint>
+      stop: <GPS waypoint>
+      roi: <normalized vertices>
+```
+</details>
+
+## 3D scenes
+
+### What can one satellite image tell us?
+
+I used [**ABot-Earth**](https://github.com/amap-cvlab/ABot-Earth-0.5) to generate two 3D scenes, each from a single satellite image. At the port, I could follow the same breakwater, shoreline and roads in both views. Finer imagery made individual containers and vehicles easier to pick out.
+
+<picture>
+  <source media="(max-width: 600px)" srcset="works/gallery/port-scenes-mobile.svg" />
+  <img src="works/gallery/port-scenes.svg" width="100%" alt="The port in a satellite image and a generated 3D view, with a diagonal breakwater and the same curved shoreline" />
+</picture>
+
+**Which parts can I trust?** I can trace a roof’s outline back to the input image. The model has to infer the height, the walls and anything hidden behind the building, so I use these views for exploration only.
+
+### Ponds and farmland
+
+<picture>
+  <source media="(max-width: 600px)" srcset="works/gallery/water-scenes-mobile.svg" />
+  <img src="works/gallery/water-scenes.svg" width="100%" alt="Ponds and fields in a satellite image alongside the generated landscape viewed at an angle" />
+</picture>
+
+The pond outlines and the road cutting diagonally through the fields were useful landmarks for checking alignment. The oblique view also shows how much terrain and texture the model fills in.
+
+<details>
+<summary><b>How I checked alignment and terrain height</b></summary>
+
+<img src="works/recent-work/recent-work-radar.svg" width="100%" alt="Workflow from satellite input to Gaussian inspection, horizontal alignment and terrain comparison" />
+
+I checked the Gaussian scene against the original image in plan view. The major features lined up horizontally. I then aligned a terrain raster to the georeferenced image grid, masked invalid cells and compared two ways to place the scene vertically.
+
+- **Terrain drape** puts each point on the terrain surface.
+- **Terrain plus relative height** adds the model’s local height to the terrain elevation, preserving more of the scene’s relief.
+
+The terrain gives a ground reference. The generated heights remain unverified.
+</details>
+
+### Exploring a scene from new angles
+
+With [**VGGT**](https://github.com/facebookresearch/vggt), I look at how camera poses line up around a reconstructed point cloud. With [**Gaussian Splatting**](https://github.com/graphdeco-inria/gaussian-splatting), I can move the virtual camera and inspect the scene from a new viewpoint.
 
 <picture>
   <source media="(max-width: 600px)" srcset="works/gallery/gaussian-scenes-mobile.svg" />
-  <img src="works/gallery/gaussian-scenes.svg" width="100%" alt="Gaussian Splatting experiment gallery: dog and Witcher scenes, displayed in full" />
+  <img src="works/gallery/gaussian-scenes.svg" width="100%" alt="Gaussian Splatting views of two miniature figures, a dog and a Witcher character" />
 </picture>
 
-<details>
-<summary><b>Watch the novel-view demo</b></summary>
-
-<div align="center">
-  <img src="works/demo.gif" width="76%" alt="Animated novel-view synthesis" />
-</div>
-</details>
-
-### VGGT · Visual geometry
-
-Learning visual geometry and scene understanding through [VGGT](https://github.com/facebookresearch/vggt).
-
-<a href="https://github.com/facebookresearch/vggt"><img src="works/gallery/visual-geometry.svg" width="100%" alt="VGGT visual geometry experiment, shown in a framed gallery" /></a>
-
-<br/>
-
-## Toolkit
-
-<div align="center">
-  <img src="https://skillicons.dev/icons?i=python,pytorch,opencv,flask,docker,linux,git,github&perline=8&theme=dark" alt="Python, PyTorch, OpenCV, Flask, Docker, Linux, Git and GitHub" />
-</div>
-
-| Vision & AI | Mission systems | Spatial computing |
-| :--- | :--- | :--- |
-| YOLOv5 · PyTorch · OpenCV | Flask · MQTT · RTSP · MJPEG | Remote sensing · Photogrammetry · 3DGS |
-
-## Research directions
-
-<div align="center">
-  <picture>
-    <source media="(max-width: 600px)" srcset="works/research-radar-mobile.svg" />
-    <img src="works/research-radar.svg" width="100%" alt="Four research areas: aerial AI, spatial computing, remote sensing and AI engineering" />
-  </picture>
-</div>
-
-- **Aerial AI:** route-aware detection, UAV inspection and video-stream intelligence.
-- **Spatial Computing:** visual geometry, 3D reconstruction, novel-view synthesis and scene understanding.
-- **Remote Sensing:** photogrammetry, geospatial perception and image interpretation.
-- **AI Engineering:** model serving, streaming, observability and controllable orchestration.
-
-## Field notes
-
-> I am interested in the boundary where a vision algorithm becomes a dependable system for a real mission.
+[Watch the novel-view demo ↗](https://raw.githubusercontent.com/wawjswt/wawjswt/main/works/demo.gif)
 
 <details>
-<summary><b>View the research timeline</b></summary>
+<summary><b>Inspect the VGGT point cloud and camera poses</b></summary>
 
-<div align="center">
-  <img src="works/mission-timeline.svg" width="92%" alt="Animated timeline of aerial detection, Gaussian Splatting, VGGT and mission systems" />
-</div>
+<img src="works/gallery/visual-geometry.svg" width="100%" alt="VGGT reconstruction of a tabletop with camera poses arranged around the point cloud" />
 </details>
 
-## On GitHub
+## Projects
 
-[Browse all repositories ↗](https://github.com/wawjswt?tab=repositories) · [Starred projects ↗](https://github.com/wawjswt?tab=stars)
+| Repository | What you can try |
+| --- | --- |
+| [YoloTools](https://github.com/wawjswt/YoloTools) | Edit labels, remap classes in batches and convert between VOC and YOLO in a desktop app. |
+| [Camera Calibration](https://github.com/wawjswt/Camera-Calibration) | Calibrate a camera using photos of a checkerboard. |
+| [Dive into Deep Learning](https://github.com/wawjswt/DiveIntoDeepLearning) | Study deep learning with Chinese notes and PyTorch examples. |
+| [Football League Simulator](https://github.com/wawjswt/Football-League-Simulator) | Run an eight-club season over 14 rounds and read AI-generated match reports. |
+| [Dossier Red Moon](https://github.com/wawjswt/Dossier-Red-Moon) | Follow an anonymous tip through police files, CCTV stills and diary pages in a Chinese mystery. |
+
+<details>
+<summary><b>Research interests and tools</b></summary>
+
+- **Image generation** · ComfyUI, MOSS Image, DWPose, depth control and 2× upscaling.
+- **Aerial vision** · Python, PyTorch and OpenCV for detecting objects in drone footage.
+- **Spatial computing** · Photogrammetry, camera calibration and 3D Gaussian Splatting for exploring scenes from multiple views.
+- **Systems** · Flask, MQTT and video streaming for inspection tasks, with Docker, Linux and Git for development.
+
+[Research overview](works/research-radar.svg) · [Project timeline](works/mission-timeline.svg)
+</details>
+
+[All repositories ↗](https://github.com/wawjswt?tab=repositories) · [Projects I’ve starred ↗](https://github.com/wawjswt?tab=stars)
+
+## Beyond the lab
+
+I enjoy photography, music, games and football. [Super League](https://github.com/wawjswt/Super-League) combines the last two. What would happen if ten teams, each playing a different style of football, faced each other over a season?
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wawjswt/wawjswt/output/github-contribution-grid-snake-dark.svg" />
-  <img src="https://raw.githubusercontent.com/wawjswt/wawjswt/output/github-contribution-grid-snake.svg" alt="Animated contribution history" width="100%" />
+  <img src="https://raw.githubusercontent.com/wawjswt/wawjswt/output/github-contribution-grid-snake.svg" alt="A snake tracing my GitHub contributions" width="100%" />
 </picture>
 
-<details>
-<summary><b>View contribution streak</b></summary>
-
-<div align="center">
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=wawjswt&amp;theme=transparent&amp;hide_border=true&amp;background=101D2D&amp;ring=71E8C4&amp;fire=E6B975&amp;currStreakLabel=71E8C4&amp;sideLabels=9AAFBF&amp;dates=9AAFBF" alt="GitHub contribution streak" />
-</div>
-</details>
-
-## Contact
-
-<picture>
-  <source media="(max-width: 600px)" srcset="works/profile-contact-mobile.svg" />
-  <img src="works/profile-contact.svg" width="100%" alt="Open to conversations about computer vision, UAV inspection, remote sensing and practical AI" />
-</picture>
-
-<p align="center"><a href="mailto:Wentian_Shen@whu.edu.cn">Wentian_Shen@whu.edu.cn</a> &nbsp; · &nbsp; <a href="https://github.com/wawjswt">GitHub ↗</a></p>
+<p align="center">
+  <b>欢迎交流 ComfyUI、无人机巡检与三维重建，也欢迎聊聊足球。</b><br />
+  <a href="mailto:Wentian_Shen@whu.edu.cn">Wentian_Shen@whu.edu.cn</a>
+</p>

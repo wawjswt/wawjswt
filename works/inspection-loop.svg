@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 380" role="img" aria-labelledby="title desc">
+  <title id="title">How an inspection alert is confirmed</title>
+  <desc id="desc">Illustration of an active GPS segment, a polygon excluding one parked car and four consecutive accepted frames triggering a snapshot.</desc>
+  <defs>
+    <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse">
+      <path d="M25 0H0V25" stroke="#32506a" stroke-width="1" fill="none"/>
+    </pattern>
+    <g id="vehicle">
+      <rect x="-15" y="-8" width="30" height="16" rx="5" fill="currentColor"/>
+      <path d="M-9-5H7L11 5H-9Z" fill="#132741"/><path d="M-5-6h9V6h-9Z" fill="currentColor"/>
+    </g>
+    <g id="frame">
+      <rect width="63" height="68" rx="7" fill="#1f3850"/>
+      <path d="M0 35H63" stroke="#607d93" stroke-width="2" stroke-dasharray="8 8"/>
+      <use href="#vehicle" x="32" y="34" color="#c5dce8"/>
+      <path d="M11 29v-9h10m22 0h10v9m0 10v9H43m-22 0H11v-9" stroke="#69edc8" fill="none" stroke-width="2"/>
+    </g>
+    <g id="check">
+      <circle r="12" fill="#75eac9"/><path d="M-6 0l4 4 8-9" stroke="#102338" stroke-width="3" fill="none"/>
+    </g>
+    <style>
+      @media (prefers-reduced-motion:no-preference) {
+        .progress {animation:travel 7s infinite linear}
+        .one,.two,.three,.four {animation:confirm 7s infinite}
+        .two {animation-name:second}
+        .three {animation-name:third}
+        .four {animation-name:fourth}
+        @keyframes travel {0%{transform:translateX(-69px)}65%,100%{transform:translateX(154px)}}
+        @keyframes confirm {0%,17%{opacity:.1}21%,95%{opacity:1}100%{opacity:.1}}
+        @keyframes second {0%,29%{opacity:.1}33%,95%{opacity:1}100%{opacity:.1}}
+        @keyframes third {0%,41%{opacity:.1}45%,95%{opacity:1}100%{opacity:.1}}
+        @keyframes fourth {0%,53%{opacity:.1}57%,95%{opacity:1}100%{opacity:.1}}
+      }
+    </style>
+  </defs>
+  <rect width="840" height="380" rx="20" fill="#101d2d"/>
+  <g font-family="Segoe UI,Arial,sans-serif" fill="#e8f4ff">
+    <g font-size="23" font-weight="600">
+      <text x="26" y="46"><tspan fill="#73e8c6">01</tspan>   GPS segment</text>
+      <text x="26" y="163"><tspan fill="#73e8c6">02</tspan>   Image region</text>
+      <text x="465" y="46"><tspan fill="#73e8c6">03</tspan>   Four frames in a row</text>
+    </g>
+    <path d="M437 24v330M25 126h384" stroke="#314458" stroke-width="1.5"/>
+    <path d="M30 80H407" stroke="#6e8399" stroke-dasharray="6 6" stroke-width="3"/>
+    <path d="M96 80H348" stroke="#70e7c9" stroke-width="4"/>
+    <g fill="#122a3c" stroke="#70e7c9" stroke-width="3">
+      <circle cx="96" cy="80" r="7"/><circle cx="348" cy="80" r="7"/>
+    </g>
+    <g transform="translate(176 80)"><g class="progress">
+      <circle r="19" fill="#78eed0" opacity=".18"/><path d="M-10-11 14 0-10 11-5 0Z" fill="#fff0b7"/>
+    </g></g>
+    <g fill="#a8c5d6" font-size="19" text-anchor="middle">
+      <text x="96" y="111">Start</text><text x="348" y="111">Stop</text>
+    </g>
+    <rect x="27" y="180" width="380" height="135" rx="9" fill="url(#grid)"/>
+    <path d="M27 246H407" stroke="#284158" stroke-width="62"/>
+    <path d="M27 246H407" stroke="#7391a7" stroke-width="2" stroke-dasharray="12 12"/>
+    <path d="M63 192H235L289 297H103Z" fill="#6de5be" fill-opacity=".13" stroke="#68e5bf" stroke-width="2.5"/>
+    <use href="#vehicle" x="172" y="232" color="#ccf5e8"/>
+    <use href="#vehicle" x="330" y="262" color="#ffbd89"/>
+    <path d="M149 216h46v32h-46Z" fill="none" stroke="#73f3c6" stroke-width="2"/>
+    <path d="M307 246h46v32h-46Z" fill="none" stroke="#ffbd89" stroke-width="2" stroke-dasharray="5 3"/>
+    <circle cx="172" cy="232" r="4" fill="#0d2433"/><circle cx="330" cy="262" r="4" fill="#512c19"/>
+    <text x="103" y="347" font-size="21" fill="#7fe9c9">Inside</text>
+    <text x="286" y="347" font-size="21" fill="#ffc999">Excluded</text>
+    <g transform="translate(473 85)">
+      <use href="#frame"/><use href="#frame" x="90"/><use href="#frame" x="180"/><use href="#frame" x="270"/>
+      <use href="#check" x="32" y="86" class="one"/><use href="#check" x="122" y="86" class="two"/>
+      <use href="#check" x="212" y="86" class="three"/><use href="#check" x="302" y="86" class="four"/>
+    </g>
+    <path d="M640 203v34m-9-9 9 9 9-9" stroke="#91aec1" stroke-width="2" fill="none"/>
+    <rect x="476" y="254" width="330" height="75" rx="14" fill="#123b3e" stroke="#5bdac1"/>
+    <g class="four" fill="#73ebc9">
+      <path d="M500 283h9l4-6h13l4 6h10v24h-40Z"/><circle cx="520" cy="295" r="8" fill="#123b3e"/>
+    </g>
+    <text x="556" y="299" fill="#acf1df" font-size="23" font-weight="600">Save snapshot</text>
+  </g>
+</svg>

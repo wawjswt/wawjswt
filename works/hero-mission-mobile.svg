@@ -1,1 +1,112 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-labelledby="title desc"><title id="title">Wentian Shen</title><desc id="desc">Computer vision, UAV inspection and spatial AI at Wuhan University.</desc><rect width="600" height="450" rx="22" fill="#101d30"/><g fill="none" stroke="#71e8c4" opacity=".14"><circle cx="550" cy="190" r="180"/><circle cx="550" cy="190" r="155"/><circle cx="550" cy="190" r="130"/><circle cx="550" cy="190" r="105"/><circle cx="550" cy="190" r="80"/></g><g font-family="Segoe UI, Arial, sans-serif"><rect x="32" y="32" width="32" height="32" rx="9" fill="#71e8c4"/><text x="48" y="55" text-anchor="middle" font-size="20" font-weight="700" fill="#101d30">W</text><text x="78" y="55" font-size="13" letter-spacing="2" fill="#a6bacb">WAWJSWT / FIELD NOTES</text><text x="32" y="151" font-size="51" font-weight="700" letter-spacing="-2" fill="#f1f5f9">Wentian Shen<tspan fill="#71e8c4">.</tspan></text><text x="34" y="212" font-size="25" fill="#b8cbd9">From visual intelligence</text><text x="34" y="250" font-size="25" fill="#b8cbd9">to field-ready systems.</text><text x="34" y="313" font-size="16" fill="#71e8c4">COMPUTER VISION / UAV / SPATIAL AI</text><path d="M32 355H568" stroke="#2c4052"/><circle cx="38" cy="399" r="4" fill="#71e8c4"/><text x="52" y="405" font-size="19" fill="#b8cbd9">Wuhan University</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 636" role="img" aria-labelledby="title desc">
+  <title id="title">Wentian Shen · Wuhan University</title>
+  <desc id="desc">A drone surveys a river crossing at sunset. Computer vision and spatial AI by @wawjswt.</desc>
+  <defs>
+    <clipPath id="frame"><rect width="680" height="636" rx="22"/></clipPath>
+    <linearGradient id="fade" x2="0" y2="1">
+      <stop offset=".38" stop-color="#0c1c32"/>
+      <stop offset=".59" stop-color="#0c1c32" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#0c1c32"/><stop offset=".4" stop-color="#245168"/>
+      <stop offset=".65" stop-color="#efa66f"/><stop offset="1" stop-color="#102d40"/>
+    </linearGradient>
+    <linearGradient id="river" x2="0" y2="1">
+      <stop stop-color="#61b4ae"/><stop offset="1" stop-color="#0e3047"/>
+    </linearGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#fff7cd"/><stop offset="1" stop-color="#ffaf63"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#ffa876" stop-opacity=".68"/><stop offset="1" stop-color="#ffac76" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="windows" width="8" height="9" patternUnits="userSpaceOnUse">
+      <path d="M1 3h4" stroke="#90cbbe" stroke-opacity=".45" stroke-width="2"/>
+    </pattern>
+    <pattern id="truss" width="28" height="14" patternUnits="userSpaceOnUse">
+      <path d="M0 0l14 14L28 0M0 14L14 0l14 14" stroke="#103043" stroke-width="2" fill="none"/>
+    </pattern>
+    <g id="pier" fill="#0d283c">
+      <path d="M-12 293h24v7H9v25h4v5h-26v-5h4v-25h-3Z"/>
+      <path d="M-8 300h3v24h-3" fill="#498181"/>
+    </g>
+    <g id="rotor">
+      <path d="M-5 3V-7H5V3Z" fill="#183649" stroke="#b6ebe0" stroke-width="1.4"/>
+      <ellipse cy="-9" rx="24" ry="3" fill="#96e0d5" fill-opacity=".23" stroke="#cbf8ec" stroke-width="1.5"/>
+      <path d="M-18-9h36" stroke="#e4fff7" stroke-width="2"/>
+    </g>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="680" height="636" fill="#0c1c32"/>
+    <g transform="translate(-520 236)">
+    <rect width="1200" height="400" fill="url(#sky)"/>
+    <circle cx="991" cy="198" r="222" fill="url(#glow)"/>
+    <circle cx="991" cy="198" r="80" fill="url(#sun)"/>
+    <g fill="#ffddaf" opacity=".63">
+      <path d="M864 154h164l-78 3Z M990 180l145-3 55 3Z M855 190l74-4 47 4Z"/>
+    </g>
+    <g fill="#bde3db">
+      <circle cx="689" cy="56" r="2"/><circle cx="750" cy="27" r="1.5"/><circle cx="922" cy="68" r="2"/>
+      <circle cx="1077" cy="34" r="1.5"/><circle cx="1156" cy="102" r="2"/><circle cx="633" cy="116" r="1.4"/>
+      <path d="M1037 73l1.5 6 6 1.5-6 1-1.5 6-1-6-6-1 6-1.5Z"/>
+    </g>
+    <path d="M500 189l81 19 92-27 78 30 102-15 72 24 86-20 52 13 137-57v125H500Z" fill="#476479" opacity=".74"/>
+    <path d="M500 218l121-21 102 16 101-1 68 17 64-6 77 3 95-28 72 12v65H500Z" fill="#28536a"/>
+    <path d="M520 257v-70h48v15h22v-32h13v-17h16v28h19v20h18v-51h24v63h12v-37h21v27h12v-18h18v34h15v-19h10v-33l21-8v60h12v-17h21v-23h13v49h22v-18h14v14h13v-33h11v30h13v11h27v-17h8v-16h14v32h25v-7h17v17h24v-30h11v-13h13v42h14v-38h36v32h21v-45h15v47h10v-79h27v39h20v74Z" fill="#1b4056"/>
+    <path d="M659 159h16v51h-16ZM772 174h13v45h-13ZM882 201h12v36h-12ZM947 215h8v22h-8ZM1147 170h20v50h-20Z" fill="url(#windows)"/>
+    <path d="M500 268V144h45v38h32v-56l30-15v116h20v-21h22v24h29v-22h22v-67l25-7v82h14v18h14v-29h23v17h36v-28l14 4v36h13v-16h15v22h42v-13h27v21h99v-16h16v-9h24v25h22v-14h23v-58h30v25h16v15h27v-68h36v121Z" fill="#102d40"/>
+    <path d="M581 134h20v83h-20ZM703 151h17v63h-17ZM755 211h17v24h-17ZM1113 181h18v51h-18Z" fill="url(#windows)"/>
+    <path d="M1046 232l5-111 9-29 10 29 5 111Z" fill="#15354a"/>
+    <path d="M1051 121l9-29-5 42-1 94h-6Z" fill="#8caba5"/>
+    <path d="M1061 135l1 82m4-82 3 75" stroke="#487688" stroke-width="2"/>
+    <path d="M500 253Q755 237 928 252T1200 233v38H500Z" fill="#122d41"/>
+    <path d="M500 261H1200V400H500Z" fill="url(#river)"/>
+    <path d="M926 265h126l-50 6h20l-96 5h115l-47 8 30 6h-70l15 5h41l-26 7h-39l23 7h49l12 4h-57l13 7h48l-46 5h-66l48 5h63l-14 6h-52l-24 9h41l26 6h-88l44 9h-26l-19 6h115l-32 5h-95l48 9h46l10 4H906l39-10-11-5 21-5-33-7 42-7-35-6 16-8-32-4 35-9-8-9 27-5-34-6 23-10-22-4 6-6-17-5Z" fill="#ffd396" opacity=".6"/>
+    <path d="M568 272h166m40 0h120m172 0h75M733 313h148m129-2h101m-350 25h79m15-9h80m109 13h62m-277 13h99m112 2h134m-287 19h123" fill="none" stroke="#b1edda" opacity=".65" stroke-width="2"/>
+    <g transform="translate(0 -3)">
+      <use href="#pier" x="645"/><use href="#pier" x="785"/><use href="#pier" x="925"/><use href="#pier" x="1065"/>
+      <path d="M500 280h700v14H500Z" fill="url(#truss)"/>
+      <path d="M500 280h700M500 294h700" stroke="#0d283c" stroke-width="5"/>
+      <path d="M500 277h700" stroke="#ffc383" stroke-width="2" stroke-dasharray="7 5"/>
+      <path d="M772 278v-26h26v26M1052 278v-26h26v26" fill="#0d283c"/>
+      <path d="M770 252h30m250 0h30" stroke="#e3b081" stroke-width="3"/>
+      <path d="M778 259h14m266 0h14" stroke="#ffc98e" stroke-width="3" stroke-dasharray="3 2"/>
+    </g>
+    <path d="M500 265l71-13 57 35 93 22 60 41 96 21 77 29H500ZM1200 301l-32 12-28 18-36 8-58 37-70 24h224Z" fill="#10293b"/>
+    <path d="M500 336l150-14 62 35 86 15 71 28H500ZM1200 341l-52 6-47 32-58 21h157Z" fill="#091c30"/>
+    <path d="M1102 120q8-4 13 3 4-10 15-10m-44 29q6-4 10 1 2-7 11-7m-107 20q6-4 11 1 4-7 11-7" stroke="#1c394b" fill="none" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <rect width="680" height="636" fill="url(#fade)"/>
+    <g transform="translate(-520 236)">
+    <path d="M588 154C661 20 758 130 864 83S1044 5 1192 52" stroke="#84eed2" stroke-width="2" stroke-dasharray="6 8" fill="none" opacity=".75"/>
+    <circle cx="689" cy="84.6" r="5" fill="#0c2136" stroke="#8aefd5" stroke-width="2"/>
+    <circle cx="1090" cy="30.1" r="5" fill="#0c2136" stroke="#8aefd5" stroke-width="2"/>
+    <path d="M816 129L747 272 822 313 906 272Z" fill="#61ffdd" opacity=".12"/>
+    <path d="M747 272l74-26 85 26-84 41Z" stroke="#8bffe0" stroke-width="2" fill="#68ecce" fill-opacity=".18"/>
+    <path d="M747 272l69-143 90 143m-90-143 6 184" stroke="#9dffeb" stroke-opacity=".6" stroke-dasharray="4 4" fill="none"/>
+    <g transform="translate(815 100) rotate(-7)">
+      <path d="M-12 0l-35-14M12 0l35-14" stroke="#89b1be" stroke-width="6"/>
+      <use href="#rotor" x="-47" y="-14"/><use href="#rotor" x="47" y="-14"/>
+      <path d="M-13 5l-46 4m72-4 46 4" stroke="#def9f1" stroke-width="7"/>
+      <use href="#rotor" x="-59" y="9"/><use href="#rotor" x="59" y="9"/>
+      <path d="M-17 11l-8 15h-6M17 11l8 15h6" stroke="#b6dfde" fill="none" stroke-width="4" stroke-linecap="round"/>
+      <path d="M-27 1l10-7h34l10 7-8 14h-38Z" fill="#f1fdf8"/>
+      <path d="M-24 7h48l-6 10h-36Z" fill="#86b6bc"/>
+      <rect x="-11" y="12" width="22" height="17" rx="5" fill="#0b2333" stroke="#d0f8eb" stroke-width="2"/>
+      <circle cy="21" r="5" fill="#68f4d5"/><circle cy="21" r="2.5" fill="#132f46"/>
+    </g>
+    </g>
+    <g transform="translate(36 30)" font-family="Segoe UI, Arial, sans-serif">
+      <g fill="none" stroke="#74efce" stroke-linejoin="round" stroke-width="3">
+        <path d="M0 16 21 5l21 11-21 11Z"/><path d="M0 24l21 11 21-11"/>
+      </g>
+      <text x="58" y="28" font-family="Consolas, monospace" font-size="24" letter-spacing="2" fill="#81f3d4">@wawjswt</text>
+      <text x="-4" y="119" fill="#f4fbff" font-weight="700" letter-spacing="-3" font-size="75">Wentian Shen<tspan fill="#74efce">.</tspan></text>
+      <text x="0" y="167" fill="#d1e4ef" font-size="32">Computer Vision &amp; Spatial AI</text>
+      <g transform="translate(0 213)" fill="#a4c3d8">
+        <path d="M0-13 14-21 28-13ZM3-10h3V0H3Zm9 0h4V0h-4Zm10 0h3V0h-3ZM0 3h28v3H0Z" fill="#74efce"/>
+        <text x="41" y="4" font-size="25" font-weight="500">Wuhan University</text>
+      </g>
+    </g>
+  </g>
+</svg>
